@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor A as Agent
+  participant C as Client HTTP / Swagger
+  participant API as FastAPI
+  participant M as MongoDB
+  participant N as Neo4j
+  participant IA as ia.matching
+  A->>C: Description, date, site, lieu, stockage, photos
+  C->>API: POST /objets-trouves (Bearer JWT)
+  API->>API: Vérifie rôle agent et valide les entrées
+  API->>M: Vérifie site et lieu
+  API->>M: Insère found_items avec statut en_stock
+  API->>N: MERGE ObjetTrouve, lieux, Site, A_ENREGISTRE, STOCKE_DANS
+  API->>M: Filtre les pertes ouvertes par catégorie et fenêtre ≤60 j
+  API->>IA: Calcule les sous-scores et score global
+  IA->>M: Upsert matches au seuil 0,70
+  IA->>N: MERGE CORRESPOND_A paramétré
+  API->>M: Journalise les notifications simulées
+  API-->>C: 201, identifiant et propositions
+  C-->>A: Résultat de création

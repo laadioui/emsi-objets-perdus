@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor U as Usager
+  participant C as Client HTTP / Swagger
+  participant API as FastAPI
+  participant M as MongoDB
+  participant N as Neo4j
+  participant IA as ia.matching
+  U->>C: Description, date, site, lieu, photos facultatives
+  C->>API: POST /declarations (Bearer JWT)
+  API->>API: Valide le rôle, le schéma et le propriétaire
+  API->>M: Vérifie site et code de lieu
+  API->>M: Insère lost_reports avec statut ouverte
+  API->>N: MERGE Utilisateur, Perte, Site, Lieu et relations
+  API->>M: Filtre les objets en stock par catégorie et fenêtre ≤60 j
+  API->>IA: Calcule texte, image, lieu, date et score global
+  IA->>M: Upsert matches au seuil 0,70
+  IA->>N: MERGE CORRESPOND_A paramétré
+  API->>M: Journalise les notifications simulées
+  API-->>C: 201, identifiant et propositions
+  C-->>U: Résultat de création
+  Note over API,N: Si Neo4j échoue, l'API poursuit le calcul sans score de proximité.

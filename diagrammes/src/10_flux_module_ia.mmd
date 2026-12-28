@@ -1,0 +1,45 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}}}%%
+flowchart TB
+  subgraph I[Entrées]
+    D[Description structurée: titre, texte, catégorie, couleur, marque]
+    P[Photos facultatives: vecteur embarqué]
+    L[Date et lieu]
+  end
+  subgraph C[Candidats]
+    M[(MongoDB)]
+    F[Filtre catégorie, statut, dates ≤60 j]
+  end
+  subgraph S[Scores explicables]
+    T[TF-IDF français et similarité cosinus]
+    IM[Score des vecteurs photo]
+    LO[Neo4j: même lieu 1; 1 saut 0,7; 2 sauts 0,4]
+    DT[Décroissance date sur 30 j]
+    G[0,4 texte + 0,4 image + 0,1 lieu + 0,1 date]
+    GA[Sans photo: 0,8 texte + 0,1 lieu + 0,1 date]
+  end
+  SEUIL{Score ≥0,70?}
+  SAVE[(MongoDB matches<br/>statut proposee)]
+  N[(Neo4j CORRESPOND_A)]
+  HUM[Validation par un agent]
+  SIM[Événement d'audit de notification simulée]
+  D --> F
+  P --> F
+  L --> F
+  M --> F
+  F --> T
+  F --> IM
+  L --> LO
+  L --> DT
+  T --> G
+  IM --> G
+  LO --> G
+  DT --> G
+  T --> GA
+  LO --> GA
+  DT --> GA
+  G --> SEUIL
+  GA --> SEUIL
+  SEUIL -->|oui| SAVE
+  SAVE --> N
+  SAVE --> HUM
+  SAVE --> SIM

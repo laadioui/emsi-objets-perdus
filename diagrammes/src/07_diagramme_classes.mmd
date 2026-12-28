@@ -1,0 +1,102 @@
+classDiagram
+  class Utilisateur {
+    ObjectId _id
+    String nom
+    String prenom
+    String email
+    String passwordHash
+    String role
+    Boolean actif
+    Date creeLe
+  }
+  class Site {
+    ObjectId _id
+    String nom
+    String type
+    String adresse
+    Lieu[] lieux
+  }
+  class Lieu {
+    String code
+    String nom
+    String zone
+  }
+  class DeclarationPerte {
+    ObjectId _id
+    ObjectId declarantId
+    Description description
+    Date datePerte
+    String statut
+    LieuDeclare lieuPerte
+    Photo[] photos
+    Historique[] historiqueStatut
+  }
+  class ObjetTrouve {
+    ObjectId _id
+    ObjectId trouvePar
+    Description description
+    Date dateTrouve
+    String statut
+    LieuDeclare lieuTrouve
+    String emplacementStockage
+    Photo[] photos
+    Historique[] historiqueStatut
+  }
+  class Correspondance {
+    ObjectId _id
+    ObjectId lostReportId
+    ObjectId foundItemId
+    Float scoreTexte
+    Float scoreImage
+    Float scoreLieu
+    Float scoreDate
+    Float scoreGlobal
+    Boolean imageAbsente
+    String statut
+    Date dateCalcul
+  }
+  class Restitution {
+    ObjectId _id
+    ObjectId matchId
+    ObjectId agentId
+    Object pieceIdentite
+    Date date
+  }
+  class JournalAudit {
+    ObjectId _id
+    ObjectId userId
+    String action
+    String ip
+    Date horodatage
+    Object detail
+  }
+  class Description {
+    String titre
+    String texte
+    String categorie
+    String couleur
+    String marque
+  }
+  class Photo {
+    String url
+    String hash
+    Float[] vecteur
+  }
+  class Historique {
+    String statut
+    Date date
+  }
+  Utilisateur "1" --> "0..*" DeclarationPerte : declarantId
+  Utilisateur "1" --> "0..*" ObjetTrouve : trouvePar
+  Utilisateur "1" --> "0..*" JournalAudit : userId
+  Utilisateur "1" --> "0..*" Restitution : agentId
+  Site "1" *-- "8..*" Lieu : lieux embarques
+  DeclarationPerte "1" *-- "1" Description
+  DeclarationPerte "1" *-- "0..*" Photo
+  DeclarationPerte "1" *-- "1..*" Historique
+  ObjetTrouve "1" *-- "1" Description
+  ObjetTrouve "1" *-- "0..*" Photo
+  ObjetTrouve "1" *-- "1..*" Historique
+  DeclarationPerte "1" --> "0..*" Correspondance : lostReportId
+  ObjetTrouve "1" --> "0..*" Correspondance : foundItemId
+  Correspondance "1" --> "0..1" Restitution : matchId

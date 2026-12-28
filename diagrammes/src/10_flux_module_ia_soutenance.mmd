@@ -1,0 +1,33 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}}}%%
+flowchart LR
+  subgraph I[Entrées]
+    direction TB
+    D[Description: titre, texte, catégorie]
+    P[Photo: vecteur HSV/hash]
+    L[Date et lieu]
+  end
+  F[Filtre MongoDB<br/>catégorie, statut, fenêtre ≤60 j]
+  subgraph S[Score candidat]
+    direction TB
+    ST[TF-IDF texte]
+    SI[Similarité des vecteurs photo]
+    SL[Neo4j proximité du lieu]
+    SD[Décroissance de date]
+  end
+  G[Fusion 0,4 / 0,4 / 0,1 / 0,1<br/>Seuil 0,70]
+  M[(MongoDB<br/>matches)]
+  N[(Neo4j<br/>CORRESPOND_A)]
+  A[Décision finale par un agent]
+  D --> F
+  P --> F
+  L --> F
+  F --> ST
+  F --> SI
+  L --> SL
+  L --> SD
+  ST --> G
+  SI --> G
+  SL --> G
+  SD --> G
+  G -->|candidat| M
+  M --> N --> A

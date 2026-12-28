@@ -1,0 +1,18 @@
+flowchart LR
+  U[Usager] --> REG[Créer un compte]
+  U --> LOGIN[S'authentifier]
+  U --> LOSS[Déclarer une perte]
+  U --> OWN[Consulter ses déclarations]
+  A[Agent] --> LOGIN
+  A --> FOUND[Enregistrer un objet trouvé]
+  A --> SEARCH[Rechercher l'inventaire]
+  A --> DECIDE[Confirmer ou rejeter une correspondance]
+  A --> RETURN[Enregistrer une restitution]
+  AD[Administrateur] --> LOGIN
+  AD --> DASH[Consulter le tableau de bord]
+  AD --> AUDIT[Consulter le journal d'audit]
+  AD --> ROLE[Modifier le rôle d'un utilisateur]
+  LOSS --> MATCH[Déclencher le rapprochement]
+  FOUND --> MATCH
+  MATCH --> STORE[Enregistrer les propositions]
+  DECIDE --> STORE

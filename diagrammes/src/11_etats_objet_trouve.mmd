@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> en_stock: Enregistrement par un agent
+  en_stock --> restitue: Restitution transactionnelle
+  reserve --> restitue: Restitution transactionnelle
+  restitue --> [*]
+  note right of restitue
+    POST /restitutions met aussi le match à restituee
+    et la déclaration liée à cloturee.
+  end note
+  note left of en_stock
+    reserve et archive sont des valeurs autorisées
+    par le schéma; aucune transition API ne les crée.
+  end note

@@ -1,0 +1,34 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}}}%%
+flowchart TB
+  subgraph A[Acteur]
+    direction TB
+    U[Utilisateur<br/>id, rôle]
+  end
+  subgraph O[Objets]
+    direction TB
+    P[Perte<br/>id, statut, catégorie]
+    T[ObjetTrouve<br/>id, statut, catégorie]
+  end
+  subgraph L[Lieux]
+    direction TB
+    V[Lieu de découverte<br/>code, nom, zone]
+    X[Lieu de stockage<br/>code, nom, zone]
+  end
+  subgraph R[Référentiels]
+    direction TB
+    S[Site<br/>id, nom, type]
+    C[Categorie<br/>nom]
+  end
+  U -->|A_DECLARE| P
+  U -->|A_ENREGISTRE| T
+  P -->|PERDU_A| V
+  T -->|TROUVE_A| V
+  T -->|STOCKE_DANS| X
+  V -->|DANS_SITE| S
+  X -->|DANS_SITE| S
+  V <-->|PROCHE_DE: distance_m| X
+  P -->|DE_CATEGORIE| C
+  T -->|DE_CATEGORIE| C
+  P -.->|CORRESPOND_A: score, statut| T
+  P -.->|RESTITUE_A: date| U
+  U -.->|RECLAME: date| T

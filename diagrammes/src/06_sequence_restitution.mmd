@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor A as Agent
+  participant C as Client HTTP / Swagger
+  participant API as FastAPI
+  participant M as MongoDB replica set
+  participant N as Neo4j
+  A->>C: Match confirmé et contrôle d'identité hors système
+  C->>API: POST /restitutions (matchId, numéro)
+  API->>API: Vérifie JWT et rôle agent
+  API->>M: Ouvre session et transaction
+  M-->>API: Vérifie match confirmé, objet disponible et perte liée
+  API->>M: Met à jour objet, perte et match, ajoute return et audit
+  alt Commit réussi
+    API->>M: Commit transaction
+    API->>N: Met à jour CORRESPOND_A puis MERGE RESTITUE_A et RECLAME
+    API-->>C: 201, statut restituee
+  else Échec d'une écriture MongoDB
+    API->>M: Rollback transaction
+    API-->>C: Erreur. Aucun changement transactionnel conservé
+  end

@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph Clients[Acteurs et client API]
+    U[Usager]
+    AG[Agent]
+    AD[Administrateur]
+    SW[Swagger UI / client HTTP]
+  end
+  subgraph Backend[Backend FastAPI]
+    AUTH[JWT, rôles et validation]
+    API[Services REST]
+    IA[Module de rapprochement]
+  end
+  M[(MongoDB<br/>source de vérité)]
+  N[(Neo4j<br/>graphe de lieux et parcours)]
+  U --> SW
+  AG --> SW
+  AD --> SW
+  SW --> AUTH --> API
+  API <--> M
+  API --> IA
+  IA <--> M
+  IA <--> N
+  API -->|synchronisation après commit| N

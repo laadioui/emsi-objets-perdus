@@ -1,0 +1,75 @@
+erDiagram
+  USERS ||--o{ LOST_REPORTS : "declarantId (référence)"
+  USERS ||--o{ FOUND_ITEMS : "trouvePar (référence)"
+  USERS ||--o{ AUDIT_LOGS : "userId (référence)"
+  USERS ||--o{ RETURNS : "agentId (référence)"
+  SITES ||--o{ LOST_REPORTS : "siteId (référence + snapshot du nom/lieu)"
+  SITES ||--o{ FOUND_ITEMS : "siteId (référence + snapshot du nom/lieu)"
+  LOST_REPORTS ||--o{ MATCHES : "lostReportId (référence)"
+  FOUND_ITEMS ||--o{ MATCHES : "foundItemId (référence)"
+  MATCHES ||--o| RETURNS : "matchId (référence)"
+
+  USERS {
+    ObjectId _id PK
+    string nom
+    string prenom
+    string email UK
+    string passwordHash "bcrypt"
+    string role "usager, agent, admin"
+    string telephone
+    boolean actif
+    date creeLe
+  }
+  SITES {
+    ObjectId _id PK
+    string nom
+    string type "campus, gare, aeroport"
+    array lieux "imbriqué : code, nom, zone"
+  }
+  LOST_REPORTS {
+    ObjectId _id PK
+    ObjectId declarantId FK
+    object description "imbriqué : titre, texte, categorie, couleur, marque"
+    object lieuPerte "imbriqué : siteId, zone"
+    date datePerte
+    array photos "imbriqué : url, hash, vecteur"
+    array historiqueStatut "imbriqué : statut, date, par"
+    string statut "ouverte, appariee, cloturee"
+  }
+  FOUND_ITEMS {
+    ObjectId _id PK
+    ObjectId trouvePar FK
+    object description "imbriqué : titre, texte, categorie, couleur, marque"
+    object lieuTrouve "imbriqué : siteId, zone"
+    date dateTrouve
+    array photos "imbriqué : url, hash, vecteur"
+    string emplacementStockage
+    string statut "en_stock, reserve, restitue, archive"
+  }
+  MATCHES {
+    ObjectId _id PK
+    ObjectId lostReportId FK
+    ObjectId foundItemId FK
+    double scoreTexte
+    double scoreImage
+    double scoreGlobal
+    string statut "proposee, confirmee, rejetee, restituee"
+    double scoreLieu
+    double scoreDate
+    boolean imageAbsente
+    date dateCalcul
+  }
+  RETURNS {
+    ObjectId _id PK
+    ObjectId matchId FK
+    ObjectId agentId FK
+    object pieceIdentite "imbriqué : type, numeroMasque"
+    date date
+  }
+  AUDIT_LOGS {
+    ObjectId _id PK
+    ObjectId userId FK
+    string action "LOGIN_OK, LOGIN_KO, RESTITUTION, ..."
+    string ip
+    date horodatage "TTL 365 jours"
+  }

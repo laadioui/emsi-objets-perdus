@@ -1,0 +1,44 @@
+flowchart LR
+  U[Usager]
+  AG[Agent]
+  AD[Administrateur]
+  subgraph SYS[Service objets perdus et trouvés]
+    subgraph MU[Module usager]
+      REG[Créer un compte]
+      LOG[S'authentifier]
+      PER[Déclarer une perte]
+      MES[Consulter ses déclarations]
+    end
+    subgraph MA[Module agent]
+      OBJ[Enregistrer un objet trouvé]
+      INV[Rechercher l'inventaire]
+      DEC[Confirmer ou rejeter une correspondance]
+      RET[Enregistrer une restitution]
+    end
+    subgraph MADMIN[Module administration]
+      STA[Consulter le tableau de bord]
+      AUD[Consulter le journal d'audit]
+      ROLE[Modifier un rôle utilisateur]
+    end
+    subgraph MIA[Module de rapprochement]
+      FIL[Filtrer les candidats]
+      SCORE[Calculer les scores texte, image, lieu et date]
+      SAVE[Enregistrer les propositions et simuler la notification]
+    end
+  end
+  U --> REG
+  U --> LOG
+  U --> PER
+  U --> MES
+  AG --> LOG
+  AG --> OBJ
+  AG --> INV
+  AG --> DEC
+  AG --> RET
+  AD --> LOG
+  AD --> STA
+  AD --> AUD
+  AD --> ROLE
+  PER --> FIL
+  OBJ --> FIL
+  FIL --> SCORE --> SAVE

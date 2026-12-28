@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  actor U as Usager ou agent
+  participant C as Client HTTP / Swagger
+  participant API as FastAPI
+  participant M as MongoDB
+  U->>C: Courriel et mot de passe
+  C->>API: POST /auth/login
+  API->>API: Contrôle de débit (5 par minute/IP)
+  API->>M: Recherche du compte actif par courriel
+  M-->>API: Document et hash bcrypt
+  API->>API: Vérifie bcrypt et crée un JWT HS256 (1 h)
+  API->>M: Insère audit succès/échec avec IP
+  alt Connexion valide
+    API-->>C: 200, bearer token et profil public
+  else Identifiants invalides
+    API-->>C: 401, message uniforme
+  else Limite dépassée
+    API-->>C: 429
+  end

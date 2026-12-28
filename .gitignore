@@ -1,0 +1,17 @@
+.env
+.env.local
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.tools/
+# Données générées (à régénérer avec scripts/generate_seed.py)
+scripts/data/seed.json
+scripts/mongo/donnees_test.js
+scripts/neo4j/02_donnees.cypher
+.neo4j_ready.cypher
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

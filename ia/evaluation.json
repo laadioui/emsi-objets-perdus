@@ -1,0 +1,695 @@
+{
+  "methode": "25 associations positives de fixture et toutes les paires négatives admissibles de même catégorie/date; lieux interrogés dans Neo4j lorsque disponible; les vecteurs photo des fixtures sont synthétiques, ce jeu ne mesure pas la qualité d’un modèle de vision réel.",
+  "nombrePaires": 66,
+  "positives": 25,
+  "negatives": 41,
+  "lieuNeo4jUtilise": true,
+  "seuils": {
+    "0.60": {
+      "seuil": 0.6,
+      "TP": 25,
+      "FP": 41,
+      "FN": 0,
+      "precision": 0.3787878787878788,
+      "rappel": 1.0
+    },
+    "0.70": {
+      "seuil": 0.7,
+      "TP": 25,
+      "FP": 35,
+      "FN": 0,
+      "precision": 0.4166666666666667,
+      "rappel": 1.0
+    },
+    "0.80": {
+      "seuil": 0.8,
+      "TP": 25,
+      "FP": 14,
+      "FN": 0,
+      "precision": 0.6410256410256411,
+      "rappel": 1.0
+    }
+  },
+  "paires": [
+    {
+      "perteId": "0000000000000000000000c9",
+      "objetId": "00000000000000000000012d",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000c9",
+      "objetId": "000000000000000000000133",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7834393037521593
+    },
+    {
+      "perteId": "0000000000000000000000c9",
+      "objetId": "000000000000000000000139",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000ca",
+      "objetId": "00000000000000000000012e",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000ca",
+      "objetId": "000000000000000000000134",
+      "label": 0,
+      "scoreTexte": 0.6694188517266486,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7444342073573261
+    },
+    {
+      "perteId": "0000000000000000000000ca",
+      "objetId": "00000000000000000000013a",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000cb",
+      "objetId": "00000000000000000000012f",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000cb",
+      "objetId": "000000000000000000000135",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000cb",
+      "objetId": "00000000000000000000013b",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000cc",
+      "objetId": "000000000000000000000130",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000cc",
+      "objetId": "000000000000000000000136",
+      "label": 0,
+      "scoreTexte": 0.7357532581618296,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7343013032647319
+    },
+    {
+      "perteId": "0000000000000000000000cc",
+      "objetId": "00000000000000000000013c",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000cd",
+      "objetId": "000000000000000000000131",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000cd",
+      "objetId": "000000000000000000000137",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000ce",
+      "objetId": "000000000000000000000132",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000ce",
+      "objetId": "000000000000000000000138",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000cf",
+      "objetId": "000000000000000000000133",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000cf",
+      "objetId": "000000000000000000000139",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000d0",
+      "objetId": "000000000000000000000134",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d0",
+      "objetId": "00000000000000000000013a",
+      "label": 0,
+      "scoreTexte": 0.6694188517266486,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7077675406906595
+    },
+    {
+      "perteId": "0000000000000000000000d1",
+      "objetId": "000000000000000000000135",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d1",
+      "objetId": "00000000000000000000013b",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7834393037521593
+    },
+    {
+      "perteId": "0000000000000000000000d1",
+      "objetId": "000000000000000000000141",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d1",
+      "objetId": "000000000000000000000147",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000d2",
+      "objetId": "000000000000000000000136",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d2",
+      "objetId": "00000000000000000000013c",
+      "label": 0,
+      "scoreTexte": 0.7357532581618296,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7709679699313985
+    },
+    {
+      "perteId": "0000000000000000000000d2",
+      "objetId": "000000000000000000000142",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d2",
+      "objetId": "000000000000000000000148",
+      "label": 0,
+      "scoreTexte": 0.7357532581618296,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7343013032647319
+    },
+    {
+      "perteId": "0000000000000000000000d3",
+      "objetId": "000000000000000000000137",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d3",
+      "objetId": "00000000000000000000013d",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000d3",
+      "objetId": "000000000000000000000143",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d3",
+      "objetId": "000000000000000000000149",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000d4",
+      "objetId": "000000000000000000000138",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d4",
+      "objetId": "00000000000000000000013e",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000d4",
+      "objetId": "000000000000000000000144",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d4",
+      "objetId": "00000000000000000000014a",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.6956922496214515
+    },
+    {
+      "perteId": "0000000000000000000000d5",
+      "objetId": "000000000000000000000139",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d5",
+      "objetId": "00000000000000000000013f",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000d6",
+      "objetId": "00000000000000000000013a",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d6",
+      "objetId": "000000000000000000000140",
+      "label": 0,
+      "scoreTexte": 0.6694188517266486,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7077675406906595
+    },
+    {
+      "perteId": "0000000000000000000000d6",
+      "objetId": "000000000000000000000146",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d7",
+      "objetId": "00000000000000000000013b",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d7",
+      "objetId": "000000000000000000000141",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000d7",
+      "objetId": "000000000000000000000147",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d8",
+      "objetId": "00000000000000000000013c",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d8",
+      "objetId": "000000000000000000000142",
+      "label": 0,
+      "scoreTexte": 0.7357532581618296,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7343013032647319
+    },
+    {
+      "perteId": "0000000000000000000000d8",
+      "objetId": "000000000000000000000148",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.8400000000000001
+    },
+    {
+      "perteId": "0000000000000000000000d9",
+      "objetId": "00000000000000000000013d",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000d9",
+      "objetId": "000000000000000000000143",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7323589162881181
+    },
+    {
+      "perteId": "0000000000000000000000d9",
+      "objetId": "000000000000000000000149",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.4,
+      "scoreGlobal": 0.8800000000000001
+    },
+    {
+      "perteId": "0000000000000000000000da",
+      "objetId": "00000000000000000000013e",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000da",
+      "objetId": "000000000000000000000144",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.0,
+      "scoreDate": 0.7666666666666666,
+      "scoreGlobal": 0.7323589162881181
+    },
+    {
+      "perteId": "0000000000000000000000da",
+      "objetId": "00000000000000000000014a",
+      "label": 0,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.4,
+      "scoreGlobal": 0.8800000000000001
+    },
+    {
+      "perteId": "0000000000000000000000db",
+      "objetId": "00000000000000000000013f",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000db",
+      "objetId": "000000000000000000000145",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.0,
+      "scoreGlobal": 0.7467726370854927
+    },
+    {
+      "perteId": "0000000000000000000000dc",
+      "objetId": "000000000000000000000140",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000dc",
+      "objetId": "000000000000000000000146",
+      "label": 0,
+      "scoreTexte": 0.6694188517266486,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.6,
+      "scoreGlobal": 0.7677675406906594
+    },
+    {
+      "perteId": "0000000000000000000000dd",
+      "objetId": "000000000000000000000141",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000dd",
+      "objetId": "000000000000000000000147",
+      "label": 0,
+      "scoreTexte": 0.7669315927137316,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.6,
+      "scoreGlobal": 0.8067726370854926
+    },
+    {
+      "perteId": "0000000000000000000000de",
+      "objetId": "000000000000000000000142",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000de",
+      "objetId": "000000000000000000000148",
+      "label": 0,
+      "scoreTexte": 0.7357532581618296,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.6,
+      "scoreGlobal": 0.7943013032647319
+    },
+    {
+      "perteId": "0000000000000000000000df",
+      "objetId": "000000000000000000000143",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000df",
+      "objetId": "000000000000000000000149",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.6,
+      "scoreGlobal": 0.7556922496214515
+    },
+    {
+      "perteId": "0000000000000000000000e0",
+      "objetId": "000000000000000000000144",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    },
+    {
+      "perteId": "0000000000000000000000e0",
+      "objetId": "00000000000000000000014a",
+      "label": 0,
+      "scoreTexte": 0.6392306240536285,
+      "scoreImage": 1.0,
+      "scoreLieu": 0.4,
+      "scoreDate": 0.6,
+      "scoreGlobal": 0.7556922496214515
+    },
+    {
+      "perteId": "0000000000000000000000e1",
+      "objetId": "000000000000000000000145",
+      "label": 1,
+      "scoreTexte": 1.0,
+      "scoreImage": 1.0,
+      "scoreLieu": 1.0,
+      "scoreDate": 0.9666666666666667,
+      "scoreGlobal": 0.9966666666666667
+    }
+  ]
+}

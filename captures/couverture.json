@@ -1,0 +1,53 @@
+{
+  "mongo_total": 25,
+  "mongo_categories": {
+    "CRUD": {
+      "count": 5,
+      "requis": 5,
+      "conforme": true
+    },
+    "recherche": {
+      "count": 4,
+      "requis": 4,
+      "conforme": true
+    },
+    "imbriques_tableaux": {
+      "count": 4,
+      "requis": 4,
+      "conforme": true
+    },
+    "lookup": {
+      "count": 2,
+      "requis": 2,
+      "conforme": true
+    },
+    "agregation": {
+      "count": 3,
+      "requis": 2,
+      "conforme": true
+    },
+    "performance": {
+      "count": 3,
+      "requis": 3,
+      "conforme": true
+    },
+    "securite_journalisation": {
+      "count": 4,
+      "requis": 1,
+      "conforme": true
+    }
+  },
+  "cypher_total": 6,
+  "seuils": {
+    "mongo_total": 20,
+    "CRUD": 5,
+    "recherche": 4,
+    "imbriques_tableaux": 4,
+    "lookup": 2,
+    "agregation": 2,
+    "performance": 3,
+    "securite_journalisation": 1,
+    "cypher_total": 5
+  },
+  "conforme": true
+}

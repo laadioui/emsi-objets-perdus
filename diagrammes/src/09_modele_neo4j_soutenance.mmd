@@ -1,0 +1,22 @@
+%%{init: {"themeVariables": {"fontSize": "20px"}}}%%
+flowchart LR
+  U[Utilisateur]
+  P[Perte]
+  O[ObjetTrouve]
+  L[Lieu]
+  X[Stockage]
+  S[Site]
+  C[Categorie]
+  U -->|A_DECLARE| P
+  U -->|A_ENREGISTRE| O
+  P -->|PERDU_A| L
+  O -->|TROUVE_A| L
+  O -->|STOCKE_DANS| X
+  L -->|DANS_SITE| S
+  X -->|DANS_SITE| S
+  L <-->|PROCHE_DE| X
+  P -->|DE_CATEGORIE| C
+  O -->|DE_CATEGORIE| C
+  P -.->|CORRESPOND_A| O
+  P -.->|RESTITUE_A| U
+  U -.->|RECLAME| O

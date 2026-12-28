@@ -1,0 +1,25 @@
+digraph Neo4j {
+  graph [rankdir=LR, bgcolor="#ffffff", fontname="Arial", labelloc=t, label="Modèle graphe Neo4j — objets perdus et trouvés"];
+  node [shape=box, style="rounded,filled", fontname="Arial", color="#64748b", fillcolor="#eff6ff"];
+  edge [fontname="Arial", fontsize=9, color="#475569", arrowsize=.7];
+  Utilisateur [label="Utilisateur\nid, role, email"];
+  Perte [label="Perte\nid, statut, categorie"];
+  ObjetTrouve [label="ObjetTrouve\nid, statut, categorie"];
+  Lieu [label="Lieu\ncode, nom, zone"];
+  Stockage [label="Lieu\ncode, nom, zone"];
+  Site [label="Site\nid, nom, type"];
+  Categorie [label="Categorie\nnom"];
+  Utilisateur -> Perte [label="A_DECLARE"];
+  Utilisateur -> ObjetTrouve [label="A_ENREGISTRE"];
+  Perte -> Lieu [label="PERDU_A"];
+  ObjetTrouve -> Lieu [label="TROUVE_A"];
+  ObjetTrouve -> Stockage [label="STOCKE_DANS"];
+  Lieu -> Site [label="DANS_SITE"];
+  Stockage -> Site [label="DANS_SITE"];
+  Lieu -> Stockage [dir=both, label="PROCHE_DE {distance_m}"];
+  Perte -> Categorie [label="DE_CATEGORIE"];
+  ObjetTrouve -> Categorie [label="DE_CATEGORIE"];
+  Perte -> ObjetTrouve [label="CORRESPOND_A {score, statut}"];
+  Perte -> Utilisateur [label="RESTITUE_A {date}"];
+  Utilisateur -> ObjetTrouve [label="RECLAME {date}"];
+}

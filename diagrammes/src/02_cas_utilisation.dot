@@ -1,0 +1,27 @@
+digraph CU {
+  graph [rankdir=LR, fontsize=14, fontname="Arial", label="Cas d'utilisation — service Objets perdus et trouvés", labelloc=t, splines=ortho, nodesep=.35, ranksep=.9];
+  node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef2ff", color="#4f46e5"];
+  edge [fontname="Arial", fontsize=9, color="#475569", arrowsize=.7];
+  Usager [shape=component, fillcolor="#dbeafe"];
+  Agent [shape=component, fillcolor="#dcfce7"];
+  Admin [shape=component, fillcolor="#fef3c7"];
+  subgraph cluster_service { label="API FastAPI"; color="#64748b"; style=rounded;
+    Register [label="Créer un compte"];
+    Login [label="S'authentifier"];
+    Loss [label="Déclarer une perte"];
+    Mine [label="Lister ses déclarations"];
+    Found [label="Enregistrer un objet trouvé"];
+    Inventory [label="Rechercher dans l'inventaire"];
+    Decision [label="Confirmer / rejeter un match"];
+    Return [label="Enregistrer une restitution"];
+    Dashboard [label="Consulter le tableau de bord"];
+    Audit [label="Consulter le journal d'audit"];
+    Role [label="Modifier un rôle"];
+    Matching [label="Filtrer les candidats et calculer le score", fillcolor="#ffedd5"];
+  }
+  Usager -> Register; Usager -> Login; Usager -> Loss; Usager -> Mine;
+  Agent -> Login; Agent -> Found; Agent -> Inventory; Agent -> Decision; Agent -> Return;
+  Admin -> Login; Admin -> Inventory; Admin -> Dashboard; Admin -> Audit; Admin -> Role;
+  Loss -> Matching [style=dashed,label="déclenche"];
+  Found -> Matching [style=dashed,label="déclenche"];
+}
